@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        <link rel="stylesheet" href="css/gokuStyle.css" />
+        <!-- <script src="https://unpkg.com/axios@1.13.2/dist/axios.min.js"></script>> -->
+        
+    </head>
+    <body>
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+
+        <section class="container-fluid text-center" id="contenedor">
+            <div class="row">
+                <h2 class="col-12">VUE API Personajes DrangonBall</h2>
+ 
+                <div class="card col-2 p-3 mt-3" v-for="personaje in personajesFiltrados" :key="personaje.id" class="col-md-6 offset-md-3">
+ 
+                    <img  class="card-img-top" :src="personaje.image"
+                    :title="personaje.name">
+                    </img>
+                    <div class="card-body">
+                        <h5 class="card-title">{{personaje.name}}</h5>
+                        <p class="card-text">Ki: {{personaje.ki}}</p>
+                        <h5 class="card-title">Raza: {{personaje.race}}</h5>
+                        <a href="#" class="btn btn-primary" @click="mostrarDetalles(personaje)">Ver más....</a>
+                    </div>                    
+                </div>
+            </div>
+       
+            <div class="col-md-4" v-if="personajeSeleccionado">
+        <div class="card mt-3 shadow">
+            <img :src="personajeSeleccionado.image"
+                 class="card-img-top">
+
+            <div class="card-body">
+                <h4>{{ personajeSeleccionado.name }}</h4>
+                <p><strong>Ki:</strong> {{ personajeSeleccionado.ki }}</p>
+                <p><strong>Raza:</strong> {{ personajeSeleccionado.race }}</p>
+                <p><strong>Género:</strong> {{ personajeSeleccionado.gender }}</p>
+                <p><strong>Afiliación:</strong> {{ personajeSeleccionado.affiliation }}</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+        <div class="bg-dark text-center text-white">
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Saiyan')">Saiyans</button>
+            </div>
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Namekian')">Namekians</button>
+            </div>
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Human')">Humanos</button>
+            </div>
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Frieza Race')">Frieza race</button>
+            </div>
+            <div class="container d-flex justify-content-between">
+                <button class="btn filter-btn" @click="filtrarPorCategoria('Android')">Android</button>
+            </div>
+            <span class="h2">Frameworks</span>
+        </div>
+        </section>
+ 
+        <script src="js/vue3.js"></script>
+        <script src="js/axios.min.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+    </body>
+</html>
